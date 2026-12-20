@@ -42,7 +42,7 @@ Root files: `README.md`, `requirements.txt`, `app.py`.
 ## Results Summary
 | Part | Model / Method | Key Metric |
 |---|---|---|
-| Part B | Tuned XGBoost (`model_v2.pkl`) | `RISK_THRESHOLD = 0.2` (see `docs/modelling_report.md`) |
+| Part B | Tuned XGBoost (`model_v2.pkl`) | Test ROC AUC = 0.7903, Test F1 = 0.3462, `RISK_THRESHOLD = 0.2` |
 | Part C | TF-IDF + LogReg (`ticket_tfidf_v1.pkl`) | Test Macro-F1 = **0.9500** |
 | Part C | MiniLM + PyTorch MLP (`ticket_mlp_v1.pt`) | Test Macro-F1 = **0.9779** |
 | Part D | Section Chunker (Semantic) | Hit@1 = **10/12**, Hit@3 = **11/12** |
@@ -64,6 +64,7 @@ Root files: `README.md`, `requirements.txt`, `app.py`.
 ## Versioning
 - **Git:** `src/`, `app.py`, `requirements.txt`, `prompts/`, `docs/`, `README.md`, `models/model_registry.md`.
 - **DVC (production):** Large datasets (`data/`) and binary weights (`.pkl`, `.pt`, `.npy`).
+- A model trained on one data version cannot be reproduced from code alone because training the same code on a different data snapshot produces different learned weights and metrics.
 
 ## Responsible AI Checklist
 1. Data representativeness — Met (synthetic scope noted in Model Card).
